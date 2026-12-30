@@ -41,6 +41,10 @@ jobs:
         with:
           step: "prepare"
           platform: "${{ inputs.platform }}"
+      - id: no_libpulse
+        name: "Remove libpulse"
+        if: "${{ inputs.platform == 'android' }}"
+        run: "sudo dpkg --remove --force-depends libpulse0 || true; sudo ldconfig; ldconfig -p | grep -c \"libpulse\\.so\\.0\" || true"
       - id: simbox_start
         name: Start devices
         uses: TouchTechClub/runner@v1
