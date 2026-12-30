@@ -35,6 +35,12 @@ jobs:
         with:
           step: prepare
           platform: ${{ inputs.platform }}
+      - id: test_agent
+        name: "Test agent"
+        uses: "TouchTechClub/runner@try/next-release"
+        with:
+          step: "prepare"
+          platform: "${{ inputs.platform }}"
       - id: simbox_start
         name: Start devices
         uses: TouchTechClub/runner@v1
